@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  tinyurl-api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:h2:mem:tinyurl;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+    restart: unless-stopped
